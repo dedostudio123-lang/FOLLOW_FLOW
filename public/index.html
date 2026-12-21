@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0a0608" />
-  <meta name="description" content="FOLLOW FLOW - احصل على متابعين إنستغرام بسهولة وسرعة" />
-  <title>FOLLOW FLOW | طلب متابعين إنستغرام</title>
+  <meta name="theme-color" content="#1a0a0e" />
+  <title>FOLLOW FLOW | متابعون إنستغرام</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,124 +12,121 @@
   <link rel="icon" type="image/png" href="icon.png" />
 </head>
 <body>
-  <div class="bg-orbs">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <!-- Animated background particles -->
+  <div class="bg-layer">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
   </div>
 
+  <!-- Floating avatars (live feel) -->
+  <div class="floating-avatars" id="floating-avatars" aria-hidden="true"></div>
+
   <div class="app">
-    <!-- Header -->
-    <header class="header">
-      <div class="logo-wrap">
-        <img src="icon.png" alt="FOLLOW FLOW" class="logo" onerror="this.style.display='none'" />
-        <div>
-          <h1 class="brand">FOLLOW FLOW</h1>
-          <p class="tagline">متابعون حقيقيون بسهولة</p>
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="logo-circle">
+          <img src="icon.png" alt="" onerror="this.parentElement.innerHTML='FF'" />
         </div>
+        <div>
+          <h1>FOLLOW FLOW</h1>
+          <p class="live-line"><span class="pulse"></span> Live · متابعون حقيقيون</p>
+        </div>
+      </div>
+      <div class="stats-pill">
+        <span id="live-count">12.4K</span>
+        <small>اليوم</small>
       </div>
     </header>
 
-    <!-- Main Card -->
-    <main class="card glass">
-      <div class="step-indicator">
-        <div class="step active" data-step="1">1</div>
-        <div class="step-line"></div>
-        <div class="step" data-step="2">2</div>
-        <div class="step-line"></div>
-        <div class="step" data-step="3">3</div>
+    <!-- Hero social proof -->
+    <section class="hero-proof">
+      <div class="avatars-stack" id="avatars-stack"></div>
+      <p class="proof-text"><strong id="active-now">847</strong> شخص يطلبون متابعين الآن</p>
+    </section>
+
+    <!-- Main card -->
+    <main class="main-card">
+      <!-- Steps -->
+      <div class="steps">
+        <div class="step-dot active" data-s="1"><span>1</span></div>
+        <div class="step-bar"></div>
+        <div class="step-dot" data-s="2"><span>2</span></div>
+        <div class="step-bar"></div>
+        <div class="step-dot" data-s="3"><span>3</span></div>
       </div>
 
-      <!-- Step 1: User Info -->
-      <section id="step-1" class="step-panel active">
-        <div class="live-badge">
-          <span class="live-dot"></span>
-          Live · متابعون إنستغرام
+      <!-- STEP 1 -->
+      <div class="panel active" id="panel-1">
+        <h2>ابدأ طلبك</h2>
+        <p class="sub">أدخل بياناتك وسنبدأ فوراً</p>
+
+        <label class="lbl">اسم المستخدم إنستغرام</label>
+        <div class="input-box">
+          <span class="ic">@</span>
+          <input type="text" id="username" placeholder="username" maxlength="40" dir="ltr" inputmode="text" autocomplete="off" />
         </div>
-        <h2 class="section-title">بيانات الحساب</h2>
-        <p class="section-desc">أدخل اسم المستخدم ورقم هاتفك للتواصل</p>
+        <p class="err" id="err-user" hidden></p>
 
-        <!-- Username -->
-        <div class="field">
-          <label for="username">اسم المستخدم في إنستغرام</label>
-          <div class="input-wrap">
-            <span class="prefix">@</span>
-            <input type="text" id="username" placeholder="username" autocomplete="off" maxlength="40" dir="ltr" inputmode="text" />
-          </div>
-          <p class="field-error" id="err-username" hidden></p>
+        <label class="lbl">رقم الهاتف</label>
+        <div class="input-box">
+          <span class="ic">📱</span>
+          <input type="text" id="phone" placeholder="05xxxxxxxx" maxlength="20" dir="ltr" inputmode="text" autocomplete="tel" />
         </div>
+        <p class="err" id="err-phone" hidden></p>
 
-        <!-- Phone Number - text keyboard (letters + numbers) -->
-        <div class="field">
-          <label for="phone">رقم الهاتف <span class="required">*</span></label>
-          <div class="input-wrap">
-            <span class="prefix phone-icon">📱</span>
-            <input type="text" id="phone" placeholder="05xxxxxxxx أو +212..." autocomplete="tel" maxlength="20" dir="ltr" inputmode="text" />
-          </div>
-          <p class="field-error" id="err-phone" hidden></p>
+        <button class="btn-main" id="go-2">التالي ←</button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="panel" id="panel-2">
+        <h2>اختر الباقة</h2>
+        <p class="sub" id="summary-user"></p>
+        <div class="pack-list" id="pack-list"></div>
+        <div class="btn-pair">
+          <button class="btn-ghost" id="back-1">رجوع</button>
+          <button class="btn-main" id="go-3">التالي ←</button>
         </div>
+      </div>
 
-        <button type="button" class="btn primary" id="btn-next-1">التالي</button>
-      </section>
+      <!-- STEP 3 -->
+      <div class="panel" id="panel-3">
+        <h2>مراجعة الطلب</h2>
+        <p class="sub">تأكد قبل الإرسال</p>
 
-      <!-- Step 2: Package Selection -->
-      <section id="step-2" class="step-panel">
-        <h2 class="section-title">اختر الباقة</h2>
-        <p class="section-desc" id="user-summary"></p>
-
-        <div class="packs" id="packs">
-          <!-- packs rendered by JS -->
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn secondary" id="btn-back-2">رجوع</button>
-          <button type="button" class="btn primary" id="btn-next-2">التالي</button>
-        </div>
-      </section>
-
-      <!-- Step 3: Confirm & Send -->
-      <section id="step-3" class="step-panel">
-        <h2 class="section-title">مراجعة الطلب</h2>
-        <p class="section-desc">تأكد من البيانات قبل الإرسال</p>
-
-        <div class="review-card glass-inner">
-          <div class="review-row">
-            <span class="review-label">اسم المستخدم</span>
-            <span class="review-value" id="review-username">—</span>
-          </div>
-          <div class="review-row">
-            <span class="review-label">رقم الهاتف</span>
-            <span class="review-value" id="review-phone">—</span>
-          </div>
-          <div class="review-row">
-            <span class="review-label">الباقة المختارة</span>
-            <span class="review-value" id="review-pack">—</span>
-          </div>
+        <div class="review-box">
+          <div class="rv"><span>المستخدم</span><strong id="rv-user">—</strong></div>
+          <div class="rv"><span>الهاتف</span><strong id="rv-phone">—</strong></div>
+          <div class="rv"><span>الباقة</span><strong id="rv-pack">—</strong></div>
         </div>
 
-        <div id="status" class="status" aria-live="polite"></div>
+        <p class="status" id="status"></p>
 
-        <div class="btn-row">
-          <button type="button" class="btn secondary" id="btn-back-3">رجوع</button>
-          <button type="button" class="btn primary" id="btn-submit">
-            <span class="btn-text">تأكيد وإرسال الطلب</span>
-            <span class="btn-loader" hidden></span>
+        <div class="btn-pair">
+          <button class="btn-ghost" id="back-2">رجوع</button>
+          <button class="btn-main" id="send-btn">
+            <span class="txt">تأكيد وإرسال</span>
+            <span class="spin" hidden></span>
           </button>
         </div>
-      </section>
+      </div>
 
-      <!-- Success -->
-      <section id="step-success" class="step-panel">
-        <div class="success-icon">✓</div>
-        <h2 class="section-title">تم إرسال طلبك!</h2>
-        <p class="section-desc">وصل الطلب إلى تيليغرام. سنتواصل معك قريباً عبر رقم الهاتف.</p>
-        <button type="button" class="btn primary" id="btn-new">طلب جديد</button>
-      </section>
+      <!-- SUCCESS -->
+      <div class="panel" id="panel-ok">
+        <div class="ok-circle">✓</div>
+        <h2>تم إرسال طلبك!</h2>
+        <p class="sub">وصلنا الطلب وسنتواصل معك قريباً</p>
+        <button class="btn-main" id="new-order">طلب جديد</button>
+      </div>
     </main>
 
-    <footer class="footer">
-      <p>لا نطلب كلمة مرور إنستغرام · آمن وسريع</p>
-    </footer>
+    <!-- Bottom social proof strip -->
+    <div class="feed-strip">
+      <div class="feed-track" id="feed-track"></div>
+    </div>
+
+    <footer class="foot">لا نطلب كلمة مرور إنستغرام · آمن 100%</footer>
   </div>
 
   <script src="app.js"></script>
