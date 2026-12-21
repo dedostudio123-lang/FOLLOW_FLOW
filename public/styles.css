@@ -4,9 +4,9 @@
   --silver: #c8cdd4;
   --silver-light: #f0f3f7;
   --silver-dim: #9aa3ad;
-  --glass: rgba(26, 30, 36, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --glass: rgba(26, 30, 36, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.07);
   --accent: #c8cdd4;
   --success: #81c784;
   --error: #ff8a80;
@@ -37,7 +37,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Soft animated orbs background */
 .bg-orbs {
   position: fixed;
   inset: 0;
@@ -60,7 +59,6 @@ body {
   background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
   top: -80px;
   right: -60px;
-  animation-delay: 0s;
 }
 
 .orb-2 {
@@ -88,7 +86,6 @@ body {
   66% { transform: translate(-20px, 20px) scale(0.95); }
 }
 
-/* App layout */
 .app {
   position: relative;
   z-index: 1;
@@ -100,7 +97,6 @@ body {
   flex-direction: column;
 }
 
-/* Header */
 .header {
   margin-bottom: 28px;
 }
@@ -132,7 +128,6 @@ body {
   margin-top: 2px;
 }
 
-/* Glass card */
 .glass {
   background: var(--glass);
   backdrop-filter: blur(24px) saturate(140%);
@@ -155,7 +150,6 @@ body {
   flex: 1;
 }
 
-/* Step indicator */
 .step-indicator {
   display: flex;
   align-items: center;
@@ -198,7 +192,6 @@ body {
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* Panels */
 .step-panel {
   display: none;
   animation: fadeIn 0.35s ease;
@@ -228,60 +221,76 @@ body {
   margin-bottom: 26px;
 }
 
-/* Form fields */
 .field {
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .field label {
   display: block;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--silver);
-  margin-bottom: 8px;
+  margin-bottom: 9px;
+}
+
+.field label .required {
+  color: var(--error);
+  font-weight: 700;
 }
 
 .input-wrap {
   display: flex;
   align-items: center;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
   padding: 0 16px;
-  height: 56px;
+  height: 58px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .input-wrap:focus-within {
-  border-color: rgba(200, 205, 212, 0.45);
-  box-shadow: 0 0 0 3px rgba(200, 205, 212, 0.12);
+  border-color: rgba(200, 205, 212, 0.5);
+  box-shadow: 0 0 0 3px rgba(200, 205, 212, 0.14);
 }
 
 .prefix {
   color: var(--silver-dim);
   font-weight: 600;
-  margin-left: 6px;
-  font-size: 1rem;
+  margin-left: 8px;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.prefix.phone-icon {
+  font-size: 1.15rem;
 }
 
 .input-wrap input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
   color: #fff;
   font-family: var(--font);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 500;
   direction: ltr;
   text-align: left;
 }
 
 .input-wrap input::placeholder {
-  color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.3);
 }
 
-/* Packages */
+.field-error {
+  color: var(--error);
+  font-size: 0.82rem;
+  margin-top: 7px;
+  font-weight: 500;
+}
+
 .packs {
   display: flex;
   flex-direction: column;
@@ -307,7 +316,7 @@ body {
 }
 
 .pack.selected {
-  background: linear-gradient(135deg, rgba(36, 48, 64, 0.85), rgba(26, 36, 48, 0.85));
+  background: linear-gradient(135deg, rgba(36, 48, 64, 0.9), rgba(26, 36, 48, 0.9));
   border-color: var(--accent);
   box-shadow: 0 4px 20px rgba(200, 205, 212, 0.15);
 }
@@ -345,7 +354,6 @@ body {
   margin-top: 2px;
 }
 
-/* Review */
 .review-card {
   padding: 20px 22px;
   margin-bottom: 20px;
@@ -355,7 +363,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 0;
+  padding: 12px 0;
+  gap: 12px;
 }
 
 .review-row + .review-row {
@@ -365,6 +374,7 @@ body {
 .review-label {
   font-size: 0.88rem;
   color: rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
 }
 
 .review-value {
@@ -372,21 +382,22 @@ body {
   font-weight: 700;
   color: #fff;
   direction: ltr;
+  text-align: left;
+  word-break: break-all;
 }
 
-/* Status */
 .status {
   text-align: center;
-  font-size: 0.9rem;
-  min-height: 24px;
-  margin-bottom: 12px;
+  font-size: 0.92rem;
+  min-height: 26px;
+  margin-bottom: 14px;
   color: var(--silver-dim);
+  font-weight: 500;
 }
 
 .status.success { color: var(--success); }
 .status.error { color: var(--error); }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -442,7 +453,6 @@ body {
   flex: 1;
 }
 
-/* Loader */
 .btn-loader {
   width: 22px;
   height: 22px;
@@ -456,7 +466,6 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* Success */
 .success-icon {
   width: 80px;
   height: 80px;
@@ -472,7 +481,6 @@ body {
   margin: 10px auto 20px;
 }
 
-/* Footer */
 .footer {
   text-align: center;
   margin-top: 28px;
@@ -480,7 +488,6 @@ body {
   color: rgba(255, 255, 255, 0.35);
 }
 
-/* Responsive */
 @media (max-width: 380px) {
   .app { padding: 18px 14px 32px; }
   .card { padding: 22px 16px 22px; }

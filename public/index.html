@@ -46,19 +46,24 @@
         <h2 class="section-title">بيانات الحساب</h2>
         <p class="section-desc">أدخل اسم المستخدم ورقم هاتفك للتواصل</p>
 
+        <!-- Username -->
         <div class="field">
           <label for="username">اسم المستخدم في إنستغرام</label>
           <div class="input-wrap">
             <span class="prefix">@</span>
-            <input type="text" id="username" placeholder="username" autocomplete="off" maxlength="40" />
+            <input type="text" id="username" placeholder="username" autocomplete="off" maxlength="40" dir="ltr" />
           </div>
+          <p class="field-error" id="err-username" hidden></p>
         </div>
 
+        <!-- Phone Number - always visible -->
         <div class="field">
-          <label for="phone">رقم الهاتف</label>
+          <label for="phone">رقم الهاتف <span class="required">*</span></label>
           <div class="input-wrap">
-            <input type="tel" id="phone" placeholder="05xxxxxxxx" autocomplete="tel" maxlength="15" />
+            <span class="prefix phone-icon">📱</span>
+            <input type="tel" id="phone" placeholder="05xxxxxxxx أو +212..." autocomplete="tel" maxlength="20" dir="ltr" />
           </div>
+          <p class="field-error" id="err-phone" hidden></p>
         </div>
 
         <button type="button" class="btn primary" id="btn-next-1">التالي</button>
@@ -114,7 +119,7 @@
       <section id="step-success" class="step-panel">
         <div class="success-icon">✓</div>
         <h2 class="section-title">تم إرسال طلبك!</h2>
-        <p class="section-desc">سنتواصل معك قريباً عبر رقم الهاتف الذي أدخلته.</p>
+        <p class="section-desc">وصل الطلب إلى تيليغرام. سنتواصل معك قريباً عبر رقم الهاتف.</p>
         <button type="button" class="btn primary" id="btn-new">طلب جديد</button>
       </section>
     </main>

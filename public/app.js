@@ -10,7 +10,6 @@
     pack: 0
   };
 
-  // Elements
   const panels = {
     1: document.getElementById('step-1'),
     2: document.getElementById('step-2'),
@@ -25,7 +24,19 @@
   const btnText = btnSubmit.querySelector('.btn-text');
   const btnLoader = btnSubmit.querySelector('.btn-loader');
 
-  // Render packages
+  const errUsername = document.getElementById('err-username');
+  const errPhone = document.getElementById('err-phone');
+
+  function showError(el, msg) {
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function clearErrors() {
+    if (errUsername) { errUsername.hidden = true; errUsername.textContent = ''; }
+    if (errPhone) { errPhone.hidden = true; errPhone.textContent = ''; }
+  }
+
   function renderPacks() {
     packsEl.innerHTML = PACKS.map(n => `
       <div class="pack ${state.pack === n ? 'selected' : ''}" data-pack="${n}">
@@ -47,7 +58,7 @@
 
   function goTo(step) {
     state.step = step;
-    Object.values(panels).forEach(p => p.classList.remove('active'));
+    Object.values(panels).forEach(p => p && p.classList.remove('active'));
     if (step === 'success') {
       panels.success.classList.add('active');
       stepDots.forEach(d => {
@@ -80,44 +91,50 @@
     }
   }
 
-  // Step 1 → 2
   document.getElementById('btn-next-1').addEventListener('click', () => {
+    clearErrors();
     const username = document.getElementById('username').value.trim().replace(/^@/, '');
     const phone = document.getElementById('phone').value.trim();
 
+    let valid = true;
     if (!username || username.length < 2) {
-      alert('أدخل اسم مستخدم صحيح');
-      return;
+      showError(errUsername, 'أدخل اسم مستخدم صحيح');
+      valid = false;
     }
-    if (!phone || phone.length < 8) {
-      alert('أدخل رقم هاتف صحيح');
-      return;
+    if (!phone || phone.replace(/\s+/g, '').length < 8) {
+      showError(errPhone, 'أدخل رقم هاتف صحيح (8 أرقام على الأقل)');
+      valid = false;
     }
+    if (!valid) return;
 
     state.username = username;
     state.phone = phone;
     goTo(2);
   });
 
-  // Step 2 → 3
   document.getElementById('btn-next-2').addEventListener('click', () => {
     if (!state.pack) {
-      alert('اختر باقة أولاً');
+      const existing = document.querySelector('.pack-error');
+      if (!existing) {
+        const p = document.createElement('p');
+        p.className = 'field-error pack-error';
+        p.textContent = 'اختر باقة أولاً';
+        packsEl.after(p);
+        setTimeout(() => p.remove(), 2500);
+      }
       return;
     }
     goTo(3);
   });
 
-  // Back buttons
   document.getElementById('btn-back-2').addEventListener('click', () => goTo(1));
   document.getElementById('btn-back-3').addEventListener('click', () => goTo(2));
 
-  // Submit
   btnSubmit.addEventListener('click', async () => {
     btnSubmit.disabled = true;
     btnText.hidden = true;
     btnLoader.hidden = false;
-    statusEl.textContent = 'جاري إرسال الطلب…';
+    statusEl.textContent = 'جاري إرسال الطلب إلى تيليغرام…';
     statusEl.className = 'status';
 
     try {
@@ -131,16 +148,17 @@
         })
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (data.success) {
         goTo('success');
       } else {
-        statusEl.textContent = data.message || 'حدث خطأ';
+        statusEl.textContent = data.message || 'حدث خطأ أثناء الإرسال';
         statusEl.className = 'status error';
       }
     } catch (err) {
-      statusEl.textContent = 'تعذّر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.';
+      console.error(err);
+      statusEl.textContent = 'تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.';
       statusEl.className = 'status error';
     } finally {
       btnSubmit.disabled = false;
@@ -149,16 +167,15 @@
     }
   });
 
-  // New order
   document.getElementById('btn-new').addEventListener('click', () => {
     state.username = '';
     state.phone = '';
     state.pack = 0;
     document.getElementById('username').value = '';
     document.getElementById('phone').value = '';
+    clearErrors();
     goTo(1);
   });
 
-  // Init
   renderPacks();
 })();
