@@ -1,1 +1,164 @@
-let username='',phone='',display='',pack=0;const $=id=>document.getElementById(id);$('go').onclick=()=>{username=$('user').value.trim().replace(/^@/,'');phone=$('phone').value.trim();display=$('display').value.trim();if(!/^[a-zA-Z0-9._]{1,30}$/.test(username)){alert('اكتب Instagram username صحيح');return}if(!/^\+?[0-9 ()-]{7,20}$/.test(phone)){alert('اكتب رقم هاتف صحيح');return}$('step1').classList.add('hidden');$('step2').classList.remove('hidden')};document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{pack=+b.dataset.n;document.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('selected',x===b))});$('send').onclick=async()=>{if(!pack){alert('اختار باقة');return}$('send').disabled=true;$('send').textContent='جاري الإرسال…';try{let r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,phone,display,pack})});let j=await r.json();$('step2').classList.add('hidden');$('status').classList.remove('hidden');$('status').innerHTML=j.ok?'✅ <h2>تم إرسال طلبك</h2><p>FOLLOW FLOW وصّل الطلب للبوت بنجاح.</p>':'⚠️ <h2>تعذّر الإرسال</h2><p>راجع إعدادات Telegram في Render، وتثبت أن البوت بدأته برسالة /start وأن CHAT_ID صحيح.</p>'}catch(e){alert('السيرفر موش متصل.');$('send').disabled=false;$('send').textContent='إرسال الطلب إلى Telegram ←'}};$('theme').onclick=()=>document.body.classList.toggle('dark');
+(function () {
+  'use strict';
+
+  const PACKS = [100, 200, 300, 500, 1000, 5000];
+
+  const state = {
+    step: 1,
+    username: '',
+    phone: '',
+    pack: 0
+  };
+
+  // Elements
+  const panels = {
+    1: document.getElementById('step-1'),
+    2: document.getElementById('step-2'),
+    3: document.getElementById('step-3'),
+    success: document.getElementById('step-success')
+  };
+
+  const stepDots = document.querySelectorAll('.step-indicator .step');
+  const packsEl = document.getElementById('packs');
+  const statusEl = document.getElementById('status');
+  const btnSubmit = document.getElementById('btn-submit');
+  const btnText = btnSubmit.querySelector('.btn-text');
+  const btnLoader = btnSubmit.querySelector('.btn-loader');
+
+  // Render packages
+  function renderPacks() {
+    packsEl.innerHTML = PACKS.map(n => `
+      <div class="pack ${state.pack === n ? 'selected' : ''}" data-pack="${n}">
+        <div class="pack-check">${state.pack === n ? '✓' : ''}</div>
+        <div>
+          <div class="pack-label">${n.toLocaleString('ar-EG')} متابع</div>
+          <div class="pack-sub">باقة سريعة</div>
+        </div>
+      </div>
+    `).join('');
+
+    packsEl.querySelectorAll('.pack').forEach(el => {
+      el.addEventListener('click', () => {
+        state.pack = parseInt(el.dataset.pack, 10);
+        renderPacks();
+      });
+    });
+  }
+
+  function goTo(step) {
+    state.step = step;
+    Object.values(panels).forEach(p => p.classList.remove('active'));
+    if (step === 'success') {
+      panels.success.classList.add('active');
+      stepDots.forEach(d => {
+        d.classList.remove('active');
+        d.classList.add('done');
+      });
+      return;
+    }
+    panels[step].classList.add('active');
+
+    stepDots.forEach(d => {
+      const s = parseInt(d.dataset.step, 10);
+      d.classList.remove('active', 'done');
+      if (s === step) d.classList.add('active');
+      else if (s < step) d.classList.add('done');
+    });
+
+    if (step === 2) {
+      document.getElementById('user-summary').textContent =
+        `@${state.username}  ·  ${state.phone}`;
+      renderPacks();
+    }
+
+    if (step === 3) {
+      document.getElementById('review-username').textContent = '@' + state.username;
+      document.getElementById('review-phone').textContent = state.phone;
+      document.getElementById('review-pack').textContent = state.pack.toLocaleString('ar-EG') + ' متابع';
+      statusEl.textContent = '';
+      statusEl.className = 'status';
+    }
+  }
+
+  // Step 1 → 2
+  document.getElementById('btn-next-1').addEventListener('click', () => {
+    const username = document.getElementById('username').value.trim().replace(/^@/, '');
+    const phone = document.getElementById('phone').value.trim();
+
+    if (!username || username.length < 2) {
+      alert('أدخل اسم مستخدم صحيح');
+      return;
+    }
+    if (!phone || phone.length < 8) {
+      alert('أدخل رقم هاتف صحيح');
+      return;
+    }
+
+    state.username = username;
+    state.phone = phone;
+    goTo(2);
+  });
+
+  // Step 2 → 3
+  document.getElementById('btn-next-2').addEventListener('click', () => {
+    if (!state.pack) {
+      alert('اختر باقة أولاً');
+      return;
+    }
+    goTo(3);
+  });
+
+  // Back buttons
+  document.getElementById('btn-back-2').addEventListener('click', () => goTo(1));
+  document.getElementById('btn-back-3').addEventListener('click', () => goTo(2));
+
+  // Submit
+  btnSubmit.addEventListener('click', async () => {
+    btnSubmit.disabled = true;
+    btnText.hidden = true;
+    btnLoader.hidden = false;
+    statusEl.textContent = 'جاري إرسال الطلب…';
+    statusEl.className = 'status';
+
+    try {
+      const res = await fetch('/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: state.username,
+          phone: state.phone,
+          pack: state.pack
+        })
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        goTo('success');
+      } else {
+        statusEl.textContent = data.message || 'حدث خطأ';
+        statusEl.className = 'status error';
+      }
+    } catch (err) {
+      statusEl.textContent = 'تعذّر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.';
+      statusEl.className = 'status error';
+    } finally {
+      btnSubmit.disabled = false;
+      btnText.hidden = false;
+      btnLoader.hidden = true;
+    }
+  });
+
+  // New order
+  document.getElementById('btn-new').addEventListener('click', () => {
+    state.username = '';
+    state.phone = '';
+    state.pack = 0;
+    document.getElementById('username').value = '';
+    document.getElementById('phone').value = '';
+    goTo(1);
+  });
+
+  // Init
+  renderPacks();
+})();
