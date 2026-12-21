@@ -1,34 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FOLLOW FLOW — Social Growth</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="liquid-bg"><span class="blob blob1"></span><span class="blob blob2"></span><span class="blob blob3"></span></div>
-<header class="nav">
-  <a class="brand" href="#"><span class="mark">F</span> FOLLOW<span>FLOW</span></a>
-  <nav><a href="#features">Features</a><a href="#about">About</a></nav>
-  <a class="nav-btn" href="#start">Get Started <span>↗</span></a>
-</header>
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#650d2b"><title>FOLLOW FLOW</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="liquid"><i></i><i></i><i></i></div>
+<header><div class="logo"><span>F</span> FOLLOW <b>FLOW</b></div><button id="settings" class="glass small">⚙ الإعدادات</button></header>
 <main>
-  <section class="hero">
-    <div class="eyebrow"><i></i> YOUR SOCIAL GROWTH, REIMAGINED</div>
-    <h1>Make your socials<br>move in <em>one flow.</em></h1>
-    <p class="lead">A smarter, cleaner way to manage your social presence.<br>Everything you need — in one beautiful place.</p>
-    <div class="actions"><a class="primary" href="#start">Start your journey <span>↗</span></a><a class="secondary" href="#features">Explore features <span>↓</span></a></div>
-    <div class="stats"><div><strong>01</strong><small>One simple hub</small></div><div><strong>∞</strong><small>Room to grow</small></div><div><strong>24/7</strong><small>Flow without limits</small></div></div>
-  </section>
-  <section class="preview" id="features">
-    <div class="panel-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><small>FOLLOW_FLOW / DASHBOARD</small><b>•••</b></div>
-    <div class="panel-content"><div class="mini-label">YOUR OVERVIEW</div><h2>Keep your momentum.</h2><p>All your social flow, gathered into one place.</p>
-      <div class="cards"><div class="metric"><span>Growth overview</span><strong>+28.6%</strong><div class="graph">╱╲___╱╲__╱╱╲___</div></div><div class="metric"><span>Flow status</span><strong class="active">● Active</strong><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-      <div class="bottom-line"><span>Designed for your next chapter.</span><span>FOLLOW_FLOW ↗</span></div>
-    </div>
-  </section>
-  <section class="about" id="about"><span class="mini-label">THE FOLLOW_FLOW WAY</span><h2>Less noise. <em>More flow.</em></h2><p>Focused tools, a premium experience, and a smooth interface built to keep you moving forward.</p></section>
-  <section class="cta" id="start"><h2>Ready to find your flow?</h2><p>Your next step starts here.</p><a class="primary" href="https://github.com/dedostudio123-lang/FOLLOW_FLOW">View project on GitHub ↗</a></section>
-</main>
-<footer>© 2026 FOLLOW_FLOW <span>BUILT TO MOVE DIFFERENT.</span></footer>
-</body></html>
+<section id="welcome" class="screen active">
+<div class="pill"><span class="pulse"></span> FOLLOW FLOW · SOCIAL TOOLS</div>
+<h1>متابعو إنستغرام<br><em>بطريقتك الخاصة</em></h1><p class="sub">اختار الباقة وراجع تفاصيل طلبك في تجربة بسيطة وأنيقة.</p>
+<label for="username">اسم المستخدم في إنستغرام</label><input id="username" placeholder="@username" autocomplete="off">
+<button class="primary wide" id="continue">متابعة <span>←</span></button>
+<p class="note">ما نطلبوش كلمة السر متاع إنستغرام. ما تدخلهاش في أي موقع غير رسمي.</p>
+</section>
+<section id="progress" class="screen">
+<div class="pill">FOLLOW FLOW · جاري التحضير</div><h1>جارٍ تجهيز<br><em>اختياراتك</em></h1>
+<div class="ring"><strong id="percent">0%</strong></div><div class="track"><span id="bar"></span></div><p id="progressText" class="sub">نحضّر الشاشة التالية…</p>
+</section>
+<section id="packs" class="screen">
+<div class="pill">الخطوة 02 · اختيار الباقة</div><h1>اختر <em>الباقة</em></h1><p class="sub" id="userlabel"></p><div class="packlist">
+<button class="pack" data-pack="100"><span>100 متابع</span><b>＋</b></button><button class="pack" data-pack="200"><span>200 متابع</span><b>＋</b></button><button class="pack" data-pack="300"><span>300 متابع</span><b>＋</b></button><button class="pack" data-pack="500"><span>500 متابع</span><b>＋</b></button><button class="pack" data-pack="1000"><span>1000 متابع</span><b>＋</b></button><button class="pack" data-pack="5000"><span>5000 متابع</span><b>＋</b></button></div><button class="primary wide" id="next">التالي ←</button>
+</section>
+<section id="review" class="screen"><div class="pill">الخطوة 03 · مراجعة</div><h1>مراجعة <em>الاختيار</em></h1><div class="review glass"><small>اسم المستخدم</small><strong id="reviewUser"></strong><hr><small>الباقة المختارة</small><strong id="reviewPack"></strong></div><p class="sub">هذه واجهة تجريبية لعرض الطلب فقط. لا يتم إرسال بياناتك أو ضمان إضافة متابعين.</p><button class="primary wide" id="confirm">تأكيد الاختيار</button><button class="glass wide back" id="back">العودة للباقة</button></section>
+<section id="done" class="screen"><div class="success">✓</div><h1>تم حفظ <em>اختيارك</em></h1><p class="sub">تم تأكيد الاختيار محليًا في هذه التجربة. لا يوجد إرسال خارجي أو خدمة إضافة متابعين مفعّلة.</p><button class="primary wide" id="restart">العودة للبداية</button></section>
+</main><footer>FOLLOW FLOW <span>BUILT TO MOVE DIFFERENT</span></footer>
+<div id="modal" class="modal"><div class="glass dialog"><h2>الإعدادات</h2><button id="theme" class="glass wide">تبديل المظهر الفاتح / الداكن</button><p>FOLLOW FLOW · Web Edition</p><button id="close" class="primary wide">إغلاق</button></div></div>
+<script src="app.js"></script></body></html>

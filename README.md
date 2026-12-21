@@ -1,15 +1,11 @@
-# FOLLOW_FLOW — Web Landing Page
+# FOLLOW_FLOW Web App
+Arabic responsive web app port of the original Android flow, with burgundy/white styling and animated liquid background.
 
-Premium Burgundy + White responsive landing page with an animated liquid background.
+## Deploy to Render Static Site
+- Branch: `main`
+- Root Directory: blank
+- Build Command: blank
+- Publish Directory: `.`
 
-## Preview locally
-Open `index.html` in your browser.
-
-## Deploy on Render
-1. Upload these files to your GitHub repository.
-2. On Render choose **New + → Static Site**.
-3. Connect `dedostudio123-lang/FOLLOW_FLOW`.
-4. Set **Build Command** to empty and **Publish Directory** to `.`.
-5. Deploy.
-
-You can also publish this static site using GitHub Pages.
+## Safety / scope
+This web version only accepts an Instagram username and lets the user select/review a demo package. It never asks for an Instagram password, transmits credentials, or claims real follower delivery. The original Android project contained password collection and Telegram forwarding, so those functions were intentionally not ported.
