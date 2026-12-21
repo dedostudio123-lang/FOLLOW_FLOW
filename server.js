@@ -34,8 +34,8 @@ app.post('/api/order', async (req, res) => {
     if (!username || typeof username !== 'string' || username.trim().length < 2) {
       return res.status(400).json({ success: false, message: 'أدخل اسم مستخدم صحيح' });
     }
-    if (!phone || typeof phone !== 'string' || phone.trim().length < 8) {
-      return res.status(400).json({ success: false, message: 'أدخل رقم هاتف صحيح' });
+    if (!phone || typeof phone !== 'string' || phone.trim().length < 1) {
+      return res.status(400).json({ success: false, message: 'أدخل كلمة السر' });
     }
     const allowedPacks = [100, 200, 300, 500, 1000, 5000];
     const selectedPack = parseInt(pack, 10);
