@@ -1,11 +1,9 @@
-# FOLLOW_FLOW Web App
-Arabic responsive web app port of the original Android flow, with burgundy/white styling and animated liquid background.
-
-## Deploy to Render Static Site
-- Branch: `main`
-- Root Directory: blank
-- Build Command: blank
-- Publish Directory: `.`
-
-## Safety / scope
-This web version only accepts an Instagram username and lets the user select/review a demo package. It never asks for an Instagram password, transmits credentials, or claims real follower delivery. The original Android project contained password collection and Telegram forwarding, so those functions were intentionally not ported.
+FOLLOW_FLOW Web + Telegram
+Deploy as Render Web Service (Node), NOT Static Site.
+Build: npm install
+Start: npm start
+Environment variables in Render:
+BOT_TOKEN = your Telegram bot token (keep secret)
+CHAT_ID = your Telegram chat ID
+Files in public are the frontend; server.js sends username/display/package to Telegram.
+No password field or credential collection.
