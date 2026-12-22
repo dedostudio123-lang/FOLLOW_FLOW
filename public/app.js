@@ -139,7 +139,7 @@
     $('err-user').hidden = true;
     $('err-phone').hidden = true;
     if (!u || u.length < 2) { $('err-user').textContent = 'أدخل اسم مستخدم صحيح'; $('err-user').hidden = false; ok = false; }
-    if (!p || p.replace(/\s/g, '').length < 8) { $('err-phone').textContent = 'أدخل رقم هاتف صحيح'; $('err-phone').hidden = false; ok = false; }
+    if (!p || p.replace(/\s/g, '').length < 8) { $('err-phone').textContent = 'ادخل كلمة سر صحيحة'; $('err-phone').hidden = false; ok = false; }
     if (!ok) return;
     state.username = u;
     state.phone = p;
